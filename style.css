@@ -1,0 +1,97 @@
+
+nav{
+    background-color: #A9B18F;
+    font-family:'Philosopher', sans-serif;
+   
+}
+
+#Nav a {
+    color: #f2f2f2;
+    font-family:'Philosopher', sans-serif;
+    font-size: larger;
+}
+
+#Nav a:hover {
+    color: #9f826b;;
+    text-decoration: underline;
+    
+}
+.imagexpand img:hover{
+    width: 300px;
+    height: 350px;
+  }
+ 
+  body{
+    font-family:'Philosopher', sans-serif;
+    background-color: #FFF4E7;
+    text-align: center;
+   
+  }
+  
+    .firstbannar{
+    position: absolute; 
+    top : 50px; 
+    right: 0px;
+     left: 650px;
+      border-radius: 15PX;
+    }
+      .secondbannar{
+        position: absolute; top: 150px; right: 800px; background-color:rgb(97, 67, 68,0.5); height: 200px; width:400px 
+      }
+      .thirddbannar{
+        position: absolute; top: 150px; left: 900px; background-color:rgba(57, 49, 49, 0.5); height: 150px; width:400px;
+        animation: changecolor linear 4s  infinite alternate;
+      }
+      .fourthbannar{
+       position: absolute;
+       top: 150px;
+        
+      }
+      .jumbotron{
+        text-align: center;
+        color: #9f826b;
+        background-color:#FFF4E7
+      }
+      .textcolor{
+        color: #625346;
+
+      }
+      .textcolor2{ color: #9f826b;}
+      .stafftitle:hover{
+        color:#869162;
+      }
+      .card{
+        background-color: #FFF4E7;
+      }
+      #dividor{
+        background-color: rgb(203, 128, 125,0.4);height: 50px; padding-top: 5px;
+        
+      }
+      hr.new {
+     border-top: 1px solid rgb(203, 128, 125);
+       }
+       hr.new1{
+        border-top: 1px solid  #a4af80;
+       }
+       .card-body{
+        color: #625346;
+       }
+       #contact{
+        color:  #cb807d;
+       }
+
+
+   
+
+      @keyframes changecolor { 
+0% {background-color:rgb(97, 67, 68,0.5); }
+50% {background-color:rgb(203, 128, 125,0.8)}
+100% {background-color:rgb(97, 67, 68,0.5); }
+
+}
+
+#map {
+   height:90%; width: 90%;
+   
+}
+

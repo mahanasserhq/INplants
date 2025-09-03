@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--Maha Nasser Alqahtani
+  4251038
+  -->
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cart</title>
+      <!-- fonts , bootstrap and animation -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Philosopher&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
+    rel="stylesheet">
+   <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+   <script src="https://kit.fontawesome.com/2bdbeb4ba0.js" crossorigin="anonymous"></script>
+      <!-- web icon-->
+  <link rel="icon" type="image/x-icon" href="images/newLogo.png">
+
+
+ <!--embedded style-->
+<style>
+  body{
+    background-image: url("images/Page2.png");
+  }
+table{
+	width:  1000px;
+	margin: 30px auto;
+}
+
+
+table th{
+	padding: 10px 0;
+	background-color:rgb(97, 67, 68,0.5);
+   color: #ffffff;
+	border:  thin solid #d4d4d4;
+}
+
+table td{
+	padding: 10px;
+	border:  thin solid #d4d4d4;
+	width: 18%;
+	text-align: center;
+	background-color: rgba(255, 255, 255, 0.4);
+   color: #625346;
+}
+
+table img{
+	width:  70%;
+}
+#main{
+padding: 15px;
+margin: 60px;
+
+
+}
+h2{
+  margin: 40px;
+  color: #9f826b;
+}
+label{
+  margin: 10px;
+  font-size: larger;
+  color: #909b6d;
+}
+input{
+        padding: 10px;
+        margin: 20px;
+        border: none;
+        border-radius: 1rem;
+        box-shadow: 4px 4px 60px rgba(0,0,0,0.2);
+        background-color: rgb(223, 201, 184,0.6);
+        font-weight: 500;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        
+        }
+        button{
+            padding-left: 1em;
+            padding-right: 1em;
+            border-radius: 1rem;
+            opacity: 0.8;
+            background-color: rgb(159, 130, 107,0.3);;
+  
+        }
+#mess{
+  color: rgb(182, 111, 111);
+}
+#title{
+          background-color:rgb(203, 128, 125,0.2);
+   margin: auto;
+  width: 50%;
+        }
+</style>
+</head>
+<body>
+<!-- navbar-->
+    <nav class="navbar navbar-expand-md navbar-dark " id="Nav">
+        <a class="navbar-brand" href="#"><img src="images/newLogo.png" alt="" width="100px" height="70px"></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="collapsibleNavbar">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="home.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="ourProducts.html">Our Products</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="buy.html">Buy</a>
+            </li>  
+            <li class="nav-item">
+                <a class="nav-link" href="searchProducts.html">Search product</a>
+              </li> 
+              <li class="nav-item">
+                <a class="nav-link" href="#"><i><span class="material-icons">
+                  shopping_cart
+                  </span></i></a>
+              </li>
+              <li class="nav-item ">
+                <a class="nav-link" href="logIn.html"><i><span class="material-icons">
+                  logout
+                  </span></i></a>
+              </li> 
+          </ul>
+        </div>  
+      </nav>  
+ <!-- end navbar-->
+
+<!-- div to search and add an item to the cart-->
+  <div id="main" class="animate__animated animate__zoomIn">
+    <div id="title"><h2 class="animate__animated animate__pulse animate__infinite animate__slow">Fill your cart </h2></div>
+    
+    <label for="">Enter product name :</label> 
+    <input type="text" id="tt" onchange="getprice()" placeholder="Baby Oxalis"> &nbsp;&nbsp;
+    <label for="">Price: </label>
+    <label id="price"></label>&nbsp;&nbsp;
+<br> <br>
+    <label for="">enter quantity:</label>
+     <input type="number" id="num" max="10" min="1" placeholder="1">
+
+    <button onclick="add()">Add</button>
+    <div id=""><label for="" id="mess"></label></div>
+    <br> <br>
+    <table border="1" id="tbl"></table>
+    <a href="buy.html"><button onclick="checkout()">Check out</button>
+    </a>
+  </div>
+
+  <!-- javascript-->
+    <script>
+      pp = 0;
+      cartItems = [];
+// method to get the price of the searched item
+      async function getprice() {
+      let response = await fetch("products.json");
+      let x = await response.json();
+      var ta = "no product was found";
+      for (i = 0; i < x.length; i++) {
+      if (document.getElementById("tt").value.toLowerCase() == x[i].item.toLowerCase()) {
+      pp = x[i].price;
+      ta = "";
+      }
+      document.getElementById("mess").innerHTML = ta;
+      document.getElementById("price").innerHTML=pp;
+      }
+      }
+      // method to add the searched item to cart array
+
+      async function add() {
+      let response = await fetch("products.json");
+      let x = await response.json();
+      item = {
+      name: tt.value,
+      price: pp,
+      quant: num.value,
+      };
+      for (i = 0; i < x.length; i++) {
+      if (document.getElementById("tt").value.toLowerCase() == x[i].item.toLowerCase()) {
+      
+      cartItems.push(item);
+      display();
+    }}
+   
+    tt.value = "";
+      num.value = "";
+      pp.value="";
+      
+
+}
+// method to show the cart array in a table format
+      function display() {
+var ta = "<tr><th>Name</th><th>Price</th> <th>quantity</th><th></th> </tr>";
+for (var i = 0; i < cartItems.length; i++) {
+ttname = cartItems[i].name;
+ttprice = cartItems[i].price;
+ttquant = cartItems[i].quant;
+ta += "<tr><td>" + ttname + "</td><td>" + ttprice + "</td> <td>"
++ ttquant + " </td> <td><button onclick='del(ttname)' >Delete</button> </td></tr>";
+}
+document.getElementById("tbl").innerHTML = ta;
+}
+// method to delete form the cart
+function del(nn) {
+for (var i = 0; i < cartItems.length; i++) {
+if (cartItems[i].name == nn) {
+cartItems.splice(i, 1);
+}
+}
+display();
+}
+// method to checkout and cal the total then go to buy page 
+function checkout() {
+tot = 0;
+for (var i = 0; i < cartItems.length; i++) {
+tot += cartItems[i].price * cartItems[i].quant;
+
+}
+alert("Thank you, to complete your INplants order you must pay " + tot+" $");
+localStorage.setItem("totalPrice", tot);
+
+}
+</script>
+ <!-- javascript-->
+ <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+ integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+ crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
+ integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
+ crossorigin="anonymous"></script>
+  
+</body>
+</html>

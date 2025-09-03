@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--Maha Nasser Alqahtani
+  4251038
+  -->
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- fonts , bootstrap and animation -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Philosopher&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <!-- web icon-->
+    <link rel="icon" type="image/x-icon" href="images/newLogo.png">
+    <!--title-->
+    <title>logIn</title>
+    <!--embedded style-->
+    <style>
+        
+        body{background-image: url("images/2.png");}
+        .main{
+        text-align: center;
+        background-color: rgba(121, 100, 82, 0.5)  ;
+         padding: 20px;
+         margin-left: auto;
+         margin-right: auto;
+         margin-top: 160px;
+         margin-bottom: center;
+         border-radius:1rem;
+         width: 30%;
+         font-family:'Philosopher', sans-serif;
+    
+        }
+        input{
+        padding: 1em;
+        margin-bottom: 1rem;
+        border: none;
+        border-radius: 1rem;
+        box-shadow: 4px 4px 60px rgba(0,0,0,0.2);
+        background-color:rgba(216, 205, 195, 1) ;
+        font-weight: 500;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        
+        }
+        label,input[type=checkbox]{
+        font-size: larger;
+        margin: 10px;
+        
+        }
+        .title{
+        
+        font-size:50px;
+        animation: colorchange linear 3s 1s infinite alternate; 
+    
+        }
+        @keyframes colorchange { 
+       0% {color:black; left:1200px;}
+      50% { color:rgb(255, 255, 255) ; left: 0px;}
+      100% {color:black; left:1200px;}
+    
+    }
+    
+        a{
+            color: rgba(216, 205, 195, 1);
+            font-family:'Philosopher', sans-serif;
+            font-size: medium;
+        }
+        a:hover{
+            font-size: larger;
+            color: #28a946;
+        }
+        button[type=submit]{
+            padding-left: 2em;
+            padding-right: 2em;
+            border-radius: 1rem;
+            opacity: 0.8;
+    
+    
+        }
+       
+    </style>
+    
+</head>
+<body >
+
+    <!-- log in form-->
+    <div class="main animate__animated animate__fadeInDown">
+        <div class="title"><h1>Log in</h1></div>
+        <br>
+     <form id="logIn" onsubmit="login()">
+        <div> <label for="">UserName </label> 
+            <input type="text" required maxlength="12" placeholder="create one" id="UserName" autocomplete="off" >
+           <br> <br>
+           <label for="">Password </label>
+            <input type="password" required placeholder="create a password" id="password"  autocomplete="off" >
+            <br><br>
+            <label for="">Not Registered yet?</label>
+            <a href="registration.html">Create Account</a>
+            <br><br>
+            <input type="checkbox" name="remember" id="Remember">Remember me 
+            <br><br>
+         <button type="submit" class=" btn btn-success btn-lg">Log in</button>
+
+        </div>
+     </form>
+
+    </div>
+   
+    <script>
+// javascript to check if the user already exist or need to 
+      UserName.value = localStorage.getItem("Remembername");
+        password.value = localStorage.getItem("Rememberpass");
+
+       function login() {
+       
+          var storedname ="";
+          var storedpass="";
+            storedname += window.localStorage.getItem("name");
+            storedpass += window.localStorage.getItem("pass");
+            if (UserName.value.toLowerCase() == storedname.toLowerCase() && password.value.toLowerCase() == storedpass.toLowerCase()) {
+                document.getElementById("logIn").action = "home.html"
+                if (Remember.checked == true) {
+                    localStorage.setItem("Remembername", UserName.value);
+                    localStorage.setItem("Rememberpass", password.value);
+                }
+                else{
+                    localStorage.setItem("Remembername", "");
+                    localStorage.setItem("Rememberpass", "");
+
+                }
+            }
+               else {
+                document.getElementById("logIn").action = "registration.html"
+                alert("You Have to register first");
+            }
+        }
+
+
+    </script>
+</body>
+</html>
